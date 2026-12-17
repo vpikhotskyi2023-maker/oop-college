@@ -1,0 +1,46 @@
+[tool.poetry]
+name = "lab07-testing-part3"
+version = "0.1.0"
+description = "Робота №07 — Частина 3: Покриття коду (coverage та pytest-cov)"
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.10"
+flask = ">=3.1.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0.0"
+pytest-cov = ">=6.0.0"
+coverage = ">=7.6.0"
+
+[tool.pytest.ini_options]
+testpaths = [
+  "."
+]
+python_files = ["test_*.py", "*_test.py"]
+markers = [
+  "unit: швидкі юніт-тести",
+  "integration: інтеграційні тести"
+]
+
+[tool.coverage.run]
+source = ["."]
+branch = true
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.report]
+skip_empty = true
+omit = [
+  "test_*.py",
+  "*/tests/*",
+  "*/__init__.py",
+  "*/.venv/*"
+]
+fail_under = 90
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

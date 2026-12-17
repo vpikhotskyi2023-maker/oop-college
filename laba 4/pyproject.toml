@@ -1,0 +1,40 @@
+[tool.poetry]
+name = "lab07-testing-part4"
+version = "0.1.0"
+description = "Робота №07 — Частина 4: Інтеграційне тестування (Flask + SQLite + JSON)"
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.10"
+flask = ">=3.1.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0.0"
+pytest-cov = ">=6.0.0"
+coverage = ">=7.6.0"
+
+[tool.pytest.ini_options]
+testpaths = [
+  "."
+]
+python_files = ["test_*.py", "*_test.py"]
+markers = [
+  "unit: швидкі юніт-тести",
+  "integration: інтеграційні тести"
+]
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+
+[tool.coverage.report]
+omit = [
+  "*/test_*.py",
+  "*/*_test.py",
+  "*/__init__.py"
+]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
